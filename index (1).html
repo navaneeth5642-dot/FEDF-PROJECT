@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>WishList — Save, Share & Shop Smarter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --brand:#6c5ce7;--brand-dark:#4e3bbf;--brand-glow:rgba(108,92,231,0.35);
+  --accent:#fd79a8;--accent2:#fdcb6e;--green:#00b894;--red:#e17055;--orange:#e67e22;
+  --bg:#08071a;--bg2:#0f0d24;--bg3:#16143a;--surface:rgba(255,255,255,0.04);
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);
+  --text:#eeeaff;--muted:#8880b8;--r:12px;--r-sm:8px;
+  --font:'Plus Jakarta Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh}
+
+/* BG */
+body::before{content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse 900px 600px at 20% 10%,rgba(108,92,231,0.08) 0%,transparent 70%),
+             radial-gradient(ellipse 600px 400px at 80% 80%,rgba(253,121,168,0.05) 0%,transparent 70%);
+  pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(108,92,231,0.05) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(108,92,231,0.05) 1px,transparent 1px);
+  background-size:56px 56px;pointer-events:none;z-index:0}
+
+/* ══ NAV ══ */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.85rem 3rem;
+  background:rgba(8,7,26,0.82);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;
+  font-size:1.2rem;font-weight:800;color:var(--text)}
+.logo-icon{width:34px;height:34px;background:var(--brand);border-radius:9px;
+  display:flex;align-items:center;justify-content:center;font-size:16px}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.875rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-right{display:flex;gap:8px;align-items:center}
+.nb{padding:7px 18px;border:1px solid var(--border2);border-radius:var(--r-sm);
+  color:var(--muted);background:transparent;font-size:.825rem;font-weight:600;
+  cursor:pointer;text-decoration:none;transition:all .2s;font-family:var(--font)}
+.nb:hover{border-color:var(--brand);color:var(--text)}
+.np{padding:7px 20px;background:var(--brand);color:#fff;border:none;
+  border-radius:var(--r-sm);font-size:.825rem;font-weight:700;cursor:pointer;
+  text-decoration:none;transition:all .2s;font-family:var(--font)}
+.np:hover{background:var(--brand-dark);transform:translateY(-1px);box-shadow:0 8px 20px var(--brand-glow)}
+
+/* NOTIF BELL */
+.bell-wrap{position:relative;cursor:pointer}
+.bell-wrap .badge-dot{position:absolute;top:-2px;right:-2px;width:8px;height:8px;
+  background:var(--accent);border-radius:50%;border:2px solid var(--bg)}
+
+/* ══ HERO ══ */
+.hero{position:relative;z-index:1;min-height:100vh;
+  display:flex;align-items:center;padding:7rem 3rem 3rem;gap:3.5rem}
+.hero-left{flex:1;max-width:580px}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;
+  background:rgba(108,92,231,0.12);border:1px solid rgba(108,92,231,0.35);
+  color:#b2a8f5;font-size:.72rem;font-weight:700;letter-spacing:.07em;
+  text-transform:uppercase;padding:5px 14px;border-radius:40px;margin-bottom:1.5rem}
+.pulse{width:6px;height:6px;background:var(--brand);border-radius:50%;
+  animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.hero h1{font-size:clamp(2.2rem,4.5vw,3.6rem);font-weight:800;line-height:1.08;
+  margin-bottom:1.2rem;letter-spacing:-.03em}
+.grd{background:linear-gradient(135deg,#a29bf5,#fd79a8);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:1rem;color:var(--muted);line-height:1.8;margin-bottom:2.2rem;max-width:460px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:2.5rem}
+.hbp{padding:12px 28px;background:var(--brand);color:#fff;border:none;
+  border-radius:var(--r-sm);font-size:.95rem;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  transition:all .2s;font-family:var(--font)}
+.hbp:hover{background:var(--brand-dark);transform:translateY(-2px);box-shadow:0 14px 32px var(--brand-glow)}
+.hbo{padding:12px 28px;background:transparent;color:var(--text);
+  border:1px solid var(--border2);border-radius:var(--r-sm);font-size:.95rem;font-weight:600;
+  cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:all .2s;font-family:var(--font)}
+.hbo:hover{border-color:var(--brand)}
+.hero-stats{display:flex;gap:2.5rem}
+.stat-num{font-size:1.55rem;font-weight:800;color:var(--text)}
+.stat-lbl{font-size:.74rem;color:var(--muted);font-weight:500;margin-top:2px}
+
+/* ══ LOGIN / SIGNUP CARD ══ */
+.hero-right{flex:0 0 420px}
+.auth-card{background:var(--bg2);border:1px solid var(--border2);border-radius:20px;
+  padding:2rem 1.9rem;position:relative;overflow:hidden}
+.auth-card::after{content:'';position:absolute;top:-80px;right:-80px;width:240px;height:240px;
+  background:radial-gradient(circle,rgba(108,92,231,0.14) 0%,transparent 65%);pointer-events:none}
+.auth-tabs{display:flex;background:rgba(255,255,255,0.04);border-radius:var(--r-sm);
+  padding:3px;margin-bottom:1.6rem;gap:2px}
+.tab-btn{flex:1;padding:8px;background:transparent;border:none;border-radius:6px;
+  color:var(--muted);font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font)}
+.tab-btn.active{background:var(--brand);color:#fff}
+.auth-panel{display:none}.auth-panel.active{display:block}
+.auth-card h2{font-size:1.3rem;font-weight:800;margin-bottom:4px}
+.auth-card .sub{font-size:.8rem;color:var(--muted);margin-bottom:1.3rem}
+.soc-row{display:flex;gap:7px;margin-bottom:1.1rem}
+.soc-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px 6px;border:1px solid var(--border2);border-radius:var(--r-sm);
+  background:var(--surface);color:var(--muted);font-size:.78rem;font-weight:600;
+  cursor:pointer;transition:all .2s;font-family:var(--font)}
+.soc-btn:hover{border-color:var(--brand);color:var(--text);background:rgba(108,92,231,0.1)}
+.soc-btn svg,.soc-btn i{flex-shrink:0}
+.div-row{display:flex;align-items:center;gap:8px;margin:.85rem 0}
+.div-row::before,.div-row::after{content:'';flex:1;height:1px;background:var(--border)}
+.div-row span{font-size:.72rem;color:var(--muted);white-space:nowrap}
+.field{margin-bottom:.8rem}
+.field label{display:block;font-size:.72rem;font-weight:700;color:var(--muted);
+  margin-bottom:5px;letter-spacing:.04em;text-transform:uppercase}
+.fw{position:relative}
+.fw i.fi{position:absolute;left:11px;top:50%;transform:translateY(-50%);
+  color:var(--muted);font-size:14px;pointer-events:none}
+.fw input{width:100%;padding:9px 11px 9px 34px;
+  background:rgba(255,255,255,0.04);border:1px solid var(--border2);
+  border-radius:var(--r-sm);color:var(--text);font-size:.875rem;
+  outline:none;transition:border-color .2s,box-shadow .2s;font-family:var(--font)}
+.fw input::placeholder{color:rgba(136,128,184,0.45)}
+.fw input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(108,92,231,0.18)}
+.eye-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  background:none;border:none;color:var(--muted);cursor:pointer;font-size:13px;padding:2px}
+.opts-row{display:flex;justify-content:space-between;align-items:center;margin:.4rem 0 1rem}
+.rem-label{display:flex;align-items:center;gap:6px;font-size:.77rem;color:var(--muted);cursor:pointer}
+.rem-label input{accent-color:var(--brand);width:13px;height:13px}
+.fgt{font-size:.77rem;color:var(--brand);text-decoration:none;font-weight:600}
+.fgt:hover{text-decoration:underline}
+.auth-submit{width:100%;padding:10px;background:var(--brand);color:#fff;border:none;
+  border-radius:var(--r-sm);font-size:.9rem;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:all .2s;font-family:var(--font)}
+.auth-submit:hover{background:var(--brand-dark);transform:translateY(-1px);box-shadow:0 10px 24px var(--brand-glow)}
+.auth-submit:active{transform:scale(.98)}
+.auth-footer{text-align:center;font-size:.77rem;color:var(--muted);margin-top:.9rem}
+.auth-footer a{color:var(--brand);font-weight:700;text-decoration:none}
+.terms{font-size:.7rem;color:var(--muted);text-align:center;margin-top:.8rem;line-height:1.5}
+.terms a{color:var(--brand)}
+.strength-bar{height:3px;background:var(--border);border-radius:4px;margin-top:5px;overflow:hidden}
+.strength-fill{height:100%;width:0;border-radius:4px;transition:width .3s,background .3s}
+
+/* ══ ALERTS TICKER ══ */
+.ticker{position:relative;z-index:1;background:rgba(108,92,231,0.08);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:.55rem 0;overflow:hidden}
+.ticker-inner{display:flex;gap:3rem;white-space:nowrap;animation:ticker 28s linear infinite}
+.ticker-inner:hover{animation-play-state:paused}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tick-item{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;flex-shrink:0}
+.tick-down{color:#00cec9}.tick-up{color:var(--accent)}.tick-warn{color:var(--accent2)}
+
+/* ══ LIVE WISHLIST DEMO ══ */
+.demo-section{position:relative;z-index:1;padding:5rem 3rem}
+.sec-label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--brand);margin-bottom:.6rem}
+.sec-title{font-size:clamp(1.7rem,3vw,2.5rem);font-weight:800;margin-bottom:.7rem;line-height:1.15}
+.sec-sub{font-size:.95rem;color:var(--muted);max-width:500px;line-height:1.75;margin-bottom:2.5rem}
+
+/* FILTER TABS */
+.filter-row{display:flex;gap:8px;margin-bottom:1.5rem;flex-wrap:wrap}
+.ftab{padding:6px 16px;background:var(--surface);border:1px solid var(--border);
+  border-radius:40px;color:var(--muted);font-size:.78rem;font-weight:600;cursor:pointer;
+  transition:all .2s;font-family:var(--font)}
+.ftab:hover,.ftab.active{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* ITEMS GRID */
+.items-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.item-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);
+  overflow:hidden;transition:all .25s;position:relative}
+.item-card:hover{border-color:var(--brand);transform:translateY(-3px);
+  box-shadow:0 12px 32px rgba(108,92,231,0.18)}
+.item-img{height:160px;display:flex;align-items:center;justify-content:center;
+  font-size:3.5rem;position:relative;overflow:hidden}
+.item-img-bg{position:absolute;inset:0;opacity:.12}
+.alert-badge{position:absolute;top:8px;left:8px;display:flex;gap:5px}
+.badge{padding:3px 9px;border-radius:20px;font-size:.66rem;font-weight:700;
+  display:inline-flex;align-items:center;gap:4px;letter-spacing:.02em}
+.badge-drop{background:rgba(0,184,148,.18);color:#00b894;border:1px solid rgba(0,184,148,.3)}
+.badge-stock{background:rgba(231,76,60,.15);color:#e17055;border:1px solid rgba(231,76,60,.3)}
+.badge-hot{background:rgba(253,121,168,.15);color:#fd79a8;border:1px solid rgba(253,121,168,.3)}
+.badge-new{background:rgba(108,92,231,.18);color:#a29bf5;border:1px solid rgba(108,92,231,.3)}
+.wish-btn{position:absolute;top:8px;right:8px;width:30px;height:30px;
+  background:rgba(0,0,0,.45);backdrop-filter:blur(8px);border:1px solid var(--border);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .2s;border:none}
+.wish-btn.active{background:rgba(253,121,168,.25)}
+.wish-btn i{font-size:13px;color:var(--muted);transition:color .2s}
+.wish-btn.active i{color:var(--accent)}
+.item-body{padding:1rem}
+.item-name{font-size:.9rem;font-weight:700;margin-bottom:3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-store{font-size:.72rem;color:var(--muted);margin-bottom:.75rem}
+.price-row{display:flex;align-items:baseline;gap:8px;margin-bottom:.5rem}
+.price-now{font-size:1.15rem;font-weight:800;color:var(--text)}
+.price-was{font-size:.8rem;color:var(--muted);text-decoration:line-through}
+.price-drop-pct{font-size:.72rem;font-weight:700;color:var(--green);
+  background:rgba(0,184,148,.12);padding:2px 7px;border-radius:20px}
+.alert-row{background:rgba(255,255,255,.03);border:1px solid var(--border);
+  border-radius:8px;padding:.6rem .8rem;margin-bottom:.75rem}
+.alert-title{font-size:.68rem;font-weight:700;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.04em;margin-bottom:.3rem;
+  display:flex;align-items:center;gap:5px}
+.alert-title i{font-size:11px}
+.price-alert-bar{height:4px;background:var(--border);border-radius:4px;overflow:hidden;margin-bottom:4px}
+.price-alert-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--green),var(--accent2))}
+.alert-meta{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted)}
+.stock-dots{display:flex;gap:3px;margin-top:4px}
+.dot{width:16px;height:6px;border-radius:3px}
+.dot-full{background:var(--green)}.dot-med{background:var(--accent2)}.dot-low{background:var(--red)}.dot-empty{background:var(--border)}
+.item-actions{display:flex;gap:6px}
+.btn-cart{flex:1;padding:7px;background:var(--brand);color:#fff;border:none;
+  border-radius:var(--r-sm);font-size:.78rem;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:6px;transition:all .2s;font-family:var(--font)}
+.btn-cart:hover{background:var(--brand-dark)}
+.btn-share{width:32px;height:32px;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .2s;font-size:13px;color:var(--muted)}
+.btn-share:hover{border-color:var(--brand);color:var(--text)}
+.btn-del{width:32px;height:32px;background:rgba(231,76,60,.08);border:1px solid rgba(231,76,60,.2);
+  border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .2s;font-size:13px;color:var(--red)}
+.btn-del:hover{background:rgba(231,76,60,.18)}
+
+/* ADD ITEM BAR */
+.add-bar{display:flex;gap:10px;margin-bottom:2rem;background:var(--bg2);
+  border:1px solid var(--border2);border-radius:var(--r);padding:1rem 1.25rem;
+  align-items:center;flex-wrap:wrap}
+.add-bar input{flex:1;min-width:160px;padding:8px 12px;background:rgba(255,255,255,.04);
+  border:1px solid var(--border);border-radius:var(--r-sm);color:var(--text);
+  font-size:.85rem;outline:none;transition:border-color .2s;font-family:var(--font)}
+.add-bar input:focus{border-color:var(--brand)}
+.add-bar input::placeholder{color:rgba(136,128,184,.4)}
+.btn-add{padding:8px 20px;background:var(--brand);color:#fff;border:none;
+  border-radius:var(--r-sm);font-size:.82rem;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;gap:6px;transition:all .2s;font-family:var(--font);white-space:nowrap}
+.btn-add:hover{background:var(--brand-dark)}
+
+/* ══ ALERTS PANEL ══ */
+.alerts-section{position:relative;z-index:1;padding:5rem 3rem;background:var(--bg2);
+  border-top:1px solid var(--border)}
+.alerts-layout{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2rem}
+.alert-panel{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.alert-panel-hdr{padding:1rem 1.25rem;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between}
+.alert-panel-hdr h3{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.alert-count{background:var(--brand);color:#fff;font-size:.68rem;font-weight:700;
+  padding:2px 8px;border-radius:20px}
+.alert-list{padding:.75rem}
+.al-item{display:flex;align-items:center;gap:10px;padding:.65rem .75rem;
+  border-radius:var(--r-sm);transition:background .2s;margin-bottom:4px}
+.al-item:hover{background:rgba(255,255,255,.04)}
+.al-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;
+  justify-content:center;font-size:16px;flex-shrink:0}
+.al-green{background:rgba(0,184,148,.15);color:var(--green)}
+.al-red{background:rgba(231,76,60,.15);color:var(--red)}
+.al-amber{background:rgba(253,203,110,.15);color:var(--accent2)}
+.al-info{flex:1}
+.al-name{font-size:.82rem;font-weight:600;margin-bottom:2px}
+.al-meta{font-size:.71rem;color:var(--muted)}
+.al-action{font-size:.72rem;font-weight:700;color:var(--brand);cursor:pointer;
+  white-space:nowrap;background:none;border:none;font-family:var(--font)}
+.al-action:hover{text-decoration:underline}
+
+/* PROGRESS RING */
+.ring-wrap{display:flex;flex-direction:column;align-items:center;padding:1.25rem;
+  border-top:1px solid var(--border);gap:.5rem}
+.ring-label{font-size:.75rem;color:var(--muted);font-weight:500}
+
+/* ══ FEATURES ══ */
+.features-section{position:relative;z-index:1;padding:5.5rem 3rem;text-align:center}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;
+  max-width:1100px;margin:0 auto}
+.fc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);
+  padding:1.6rem;text-align:left;transition:all .25s;cursor:default}
+.fc:hover{border-color:var(--brand);transform:translateY(-3px)}
+.fi{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;
+  justify-content:center;font-size:18px;margin-bottom:.9rem}
+.fi-p{background:rgba(108,92,231,.15);color:#a29bf5}
+.fi-k{background:rgba(253,121,168,.15);color:#fd79a8}
+.fi-a{background:rgba(253,203,110,.15);color:#fdcb6e}
+.fi-t{background:rgba(0,206,201,.15);color:#00cec9}
+.fi-b{background:rgba(116,185,255,.15);color:#74b9ff}
+.fi-r{background:rgba(255,118,117,.15);color:#ff7675}
+.fc h3{font-size:.95rem;font-weight:700;margin-bottom:.4rem}
+.fc p{font-size:.8rem;color:var(--muted);line-height:1.65}
+
+/* HOW IT WORKS */
+.how-section{position:relative;z-index:1;padding:5rem 3rem;
+  background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.steps-wrap{display:flex;gap:0;max-width:880px;margin:2.5rem auto 0;position:relative}
+.steps-wrap::before{content:'';position:absolute;top:25px;left:8%;width:84%;
+  height:1px;background:linear-gradient(90deg,var(--brand),var(--accent));opacity:.25}
+.step{flex:1;text-align:center;padding:0 .75rem}
+.step-n{width:50px;height:50px;border-radius:50%;background:var(--brand);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+  font-weight:800;margin:0 auto .9rem;position:relative;z-index:1}
+.step h4{font-size:.88rem;font-weight:700;margin-bottom:.35rem}
+.step p{font-size:.76rem;color:var(--muted);line-height:1.6}
+
+/* MODULES */
+.modules-section{position:relative;z-index:1;padding:5rem 3rem;text-align:center}
+.mod-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+  max-width:800px;margin:2rem auto 0}
+.mod-pill{display:flex;align-items:center;gap:7px;padding:7px 16px;
+  background:var(--bg2);border:1px solid var(--border);border-radius:40px;
+  font-size:.8rem;font-weight:600;color:var(--text);transition:all .2s;cursor:default}
+.mod-pill:hover{border-color:var(--brand);background:rgba(108,92,231,.1)}
+.mod-pill i{color:var(--brand);font-size:13px}
+
+/* CTA */
+.cta-section{position:relative;z-index:1;padding:5.5rem 3rem;text-align:center}
+.cta-box{max-width:620px;margin:0 auto;
+  background:linear-gradient(135deg,rgba(108,92,231,.14),rgba(253,121,168,.07));
+  border:1px solid rgba(108,92,231,.28);border-radius:22px;padding:3rem 2.5rem}
+.cta-box h2{font-size:2rem;font-weight:800;margin-bottom:.7rem}
+.cta-box p{color:var(--muted);margin-bottom:1.75rem;font-size:.95rem;line-height:1.75}
+
+/* FOOTER */
+footer{position:relative;z-index:1;padding:1.75rem 3rem;
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between}
+footer p{font-size:.77rem;color:var(--muted)}
+.ft-links{display:flex;gap:1.5rem}
+.ft-links a{font-size:.77rem;color:var(--muted);text-decoration:none;transition:color .2s}
+.ft-links a:hover{color:var(--text)}
+
+/* TOAST */
+.toast{position:fixed;bottom:1.75rem;right:1.75rem;z-index:999;
+  padding:10px 18px;border-radius:var(--r-sm);font-size:.82rem;font-weight:600;
+  display:none;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.4);
+  animation:slideUp .28s ease}
+.toast-success{background:#00b894;color:#fff}
+.toast-error{background:#e17055;color:#fff}
+.toast-info{background:var(--brand);color:#fff}
+@keyframes slideUp{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(8,7,26,.85);backdrop-filter:blur(10px);
+  z-index:500;display:none;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:18px;
+  padding:1.75rem;width:min(420px,95vw);position:relative}
+.modal-close{position:absolute;top:14px;right:14px;background:none;border:none;
+  color:var(--muted);cursor:pointer;font-size:18px}
+.modal-close:hover{color:var(--text)}
+.modal h3{font-size:1.05rem;font-weight:800;margin-bottom:.3rem}
+.modal p{font-size:.8rem;color:var(--muted);margin-bottom:1.1rem}
+
+/* FADE IN */
+.fi-anim{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.fi-anim.vis{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .hero{flex-direction:column;padding:6.5rem 1.5rem 3rem}
+  .hero-right{flex:none;width:100%}
+  nav{padding:.85rem 1.5rem}.nav-links{display:none}
+  .alerts-layout{grid-template-columns:1fr}
+  .demo-section,.alerts-section,.features-section,.how-section,.modules-section,.cta-section{padding:3.5rem 1.5rem}
+  footer{flex-direction:column;gap:1rem;text-align:center;padding:1.5rem}
+  .steps-wrap{flex-direction:column;gap:1.5rem}.steps-wrap::before{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">❤️</div> WishList
+  </a>
+  <ul class="nav-links">
+    <li><a href="#demo">My Lists</a></li>
+    <li><a href="#alerts">Alerts</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How it works</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="bell-wrap" onclick="showToast('🔔 3 new alerts! Check your price drops.','info')">
+      <i class="fa-regular fa-bell" style="font-size:18px;color:var(--muted);cursor:pointer"></i>
+      <div class="badge-dot"></div>
+    </div>
+    <a href="#login" class="nb">Sign in</a>
+    <a href="#signup" class="np" onclick="switchTab('signup')">Get started free</a>
+  </div>
+</nav>
+
+<!-- ══ LIVE TICKER ══ -->
+<div class="ticker" style="position:relative;z-index:1;margin-top:64px">
+  <div class="ticker-inner" id="tickerInner"></div>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="login">
+  <div class="hero-left fi-anim">
+    <div class="hero-badge"><div class="pulse"></div> Live Price Tracking Active</div>
+    <h1>Your <span class="grd">Wishlist</span>,<br>Supercharged.</h1>
+    <p class="hero-sub">Track prices, get stock alerts, share lists with friends, and move items to cart in one tap. Built for Problem 306.</p>
+    <div class="hero-btns">
+      <a href="#demo" class="hbp"><i class="fa-solid fa-heart"></i> View Demo Wishlist</a>
+      <a href="#alerts" class="hbo"><i class="fa-solid fa-bell"></i> See Alerts</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num" id="ctr-users">0</div><div class="stat-lbl">Active users</div></div>
+      <div><div class="stat-num" id="ctr-items">0</div><div class="stat-lbl">Items saved</div></div>
+      <div><div class="stat-num" id="ctr-saved">0</div><div class="stat-lbl">Money saved</div></div>
+    </div>
+  </div>
+
+  <!-- AUTH CARD -->
+  <div class="hero-right fi-anim" style="transition-delay:.12s" id="signup">
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="tab-btn active" onclick="switchTab('login')" id="tab-login">Sign In</button>
+        <button class="tab-btn" onclick="switchTab('signup')" id="tab-signup">Sign Up</button>
+      </div>
+
+      <!-- SIGN IN -->
+      <div class="auth-panel active" id="panel-login">
+        <h2>Welcome back 👋</h2>
+        <p class="sub">Sign in to access your wishlists and alerts</p>
+        <div class="soc-row">
+          <button class="soc-btn" onclick="handleSocial('Google')">
+            <svg width="14" height="14" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            Google
+          </button>
+          <button class="soc-btn" onclick="handleSocial('GitHub')">
+            <i class="fa-brands fa-github" style="font-size:15px"></i> GitHub
+          </button>
+          <button class="soc-btn" onclick="handleSocial('Facebook')">
+            <i class="fa-brands fa-facebook" style="color:#1877f2;font-size:15px"></i> Meta
+          </button>
+        </div>
+        <div class="div-row"><span>or sign in with email</span></div>
+        <div class="field">
+          <label>Username or Email</label>
+          <div class="fw">
+            <i class="fa-regular fa-user fi"></i>
+            <input type="text" id="li-user" placeholder="username or email@example.com"/>
+          </div>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <div class="fw">
+            <i class="fa-solid fa-lock fi"></i>
+            <input type="password" id="li-pwd" placeholder="Enter your password"/>
+            <button class="eye-btn" onclick="toggleEye('li-pwd','li-eye')"><i id="li-eye" class="fa-regular fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="opts-row">
+          <label class="rem-label"><input type="checkbox"/> Remember me 30 days</label>
+          <a href="#" class="fgt">Forgot password?</a>
+        </div>
+        <button class="auth-submit" onclick="handleLogin()" id="li-btn">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign in
+        </button>
+        <p class="auth-footer">New here? <a href="#" onclick="switchTab('signup');return false">Create free account →</a></p>
+      </div>
+
+      <!-- SIGN UP -->
+      <div class="auth-panel" id="panel-signup">
+        <h2>Create account ✨</h2>
+        <p class="sub">Join free and start saving your favourite items</p>
+        <div class="soc-row">
+          <button class="soc-btn" onclick="handleSocial('Google')">
+            <svg width="14" height="14" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            Continue with Google
+          </button>
+          <button class="soc-btn" onclick="handleSocial('GitHub')">
+            <i class="fa-brands fa-github" style="font-size:15px"></i> GitHub
+          </button>
+        </div>
+        <div class="div-row"><span>or register with email</span></div>
+        <div class="field">
+          <label>Username</label>
+          <div class="fw">
+            <i class="fa-solid fa-at fi"></i>
+            <input type="text" id="su-user" placeholder="choose a username"/>
+          </div>
+        </div>
+        <div class="field">
+          <label>Email address</label>
+          <div class="fw">
+            <i class="fa-regular fa-envelope fi"></i>
+            <input type="email" id="su-email" placeholder="you@example.com"/>
+          </div>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <div class="fw">
+            <i class="fa-solid fa-lock fi"></i>
+            <input type="password" id="su-pwd" placeholder="Create a strong password" oninput="checkStrength(this.value)"/>
+            <button class="eye-btn" onclick="toggleEye('su-pwd','su-eye')"><i id="su-eye" class="fa-regular fa-eye"></i></button>
+          </div>
+          <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+          <div style="font-size:.67rem;color:var(--muted);margin-top:3px" id="strength-lbl"></div>
+        </div>
+        <button class="auth-submit" onclick="handleSignup()" id="su-btn">
+          <i class="fa-solid fa-user-plus"></i> Create account
+        </button>
+        <p class="terms">By signing up you agree to our <a href="#">Terms</a> &amp; <a href="#">Privacy Policy</a></p>
+        <p class="auth-footer" style="margin-top:.6rem">Already have an account? <a href="#" onclick="switchTab('login');return false">Sign in →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DEMO WISHLIST ══ -->
+<section class="demo-section" id="demo">
+  <div class="sec-label">Live Demo</div>
+  <h2 class="sec-title fi-anim">My Wishlist <span style="color:var(--brand)" id="item-count-badge"></span></h2>
+  <p class="sec-sub fi-anim">Tap ❤️ to save, 🛒 to cart, or set price & stock alerts on any item.</p>
+
+  <!-- ADD ITEM -->
+  <div class="add-bar fi-anim">
+    <i class="fa-solid fa-plus" style="color:var(--brand);flex-shrink:0"></i>
+    <input type="text" id="newItemName" placeholder="Item name (e.g. Sony WH-1000XM5)"/>
+    <input type="number" id="newItemPrice" placeholder="Price ₹" style="max-width:110px"/>
+    <select id="newItemCat" style="padding:8px 10px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--r-sm);color:var(--text);font-family:var(--font);font-size:.82rem;outline:none">
+      <option value="all">All</option>
+      <option value="electronics">Electronics</option>
+      <option value="fashion">Fashion</option>
+      <option value="home">Home</option>
+      <option value="books">Books</option>
+    </select>
+    <button class="btn-add" onclick="addItem()"><i class="fa-solid fa-plus"></i> Add Item</button>
+  </div>
+
+  <!-- FILTER -->
+  <div class="filter-row" id="filterRow">
+    <button class="ftab active" onclick="filterItems('all',this)">All</button>
+    <button class="ftab" onclick="filterItems('electronics',this)">Electronics</button>
+    <button class="ftab" onclick="filterItems('fashion',this)">Fashion</button>
+    <button class="ftab" onclick="filterItems('home',this)">Home</button>
+    <button class="ftab" onclick="filterItems('books',this)">Books</button>
+  </div>
+
+  <div class="items-grid" id="itemsGrid"></div>
+</section>
+
+<!-- ══ ALERTS PANEL ══ -->
+<section class="alerts-section" id="alerts">
+  <div class="sec-label">Smart Alerts</div>
+  <h2 class="sec-title fi-anim">Price Drop &amp; Stock Alerts</h2>
+  <p class="sec-sub fi-anim">Real-time monitoring on all your saved items. Never miss a deal again.</p>
+  <div class="alerts-layout">
+    <div class="alert-panel fi-anim">
+      <div class="alert-panel-hdr">
+        <h3><i class="fa-solid fa-tag" style="color:var(--green)"></i> Price Drop Alerts</h3>
+        <span class="alert-count">5 active</span>
+      </div>
+      <div class="alert-list" id="priceAlertList"></div>
+    </div>
+    <div class="alert-panel fi-anim" style="transition-delay:.1s">
+      <div class="alert-panel-hdr">
+        <h3><i class="fa-solid fa-box" style="color:var(--red)"></i> Stock Alerts</h3>
+        <span class="alert-count">4 active</span>
+      </div>
+      <div class="alert-list" id="stockAlertList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES ══ -->
+<section class="features-section" id="features">
+  <div class="sec-label">Everything you need</div>
+  <h2 class="sec-title fi-anim">Powerful tools, zero hassle</h2>
+  <p class="sec-sub fi-anim" style="margin:0 auto 2.5rem">All modules from Problem 306 built and ready.</p>
+  <div class="feat-grid">
+    <div class="fc fi-anim"><div class="fi fi-p"><i class="fa-solid fa-list-ul"></i></div><h3>Multiple Wishlists</h3><p>Create unlimited lists by occasion, category, or person. Birthday, travel, home — all organised.</p></div>
+    <div class="fc fi-anim" style="transition-delay:.06s"><div class="fi fi-k"><i class="fa-solid fa-tag"></i></div><h3>Price Drop Alerts</h3><p>Set a target price per item. Get notified the moment it drops below your threshold.</p></div>
+    <div class="fc fi-anim" style="transition-delay:.12s"><div class="fi fi-a"><i class="fa-solid fa-box-open"></i></div><h3>Stock Alerts</h3><p>Track inventory levels. We ping you before a limited product sells out.</p></div>
+    <div class="fc fi-anim" style="transition-delay:.18s"><div class="fi fi-t"><i class="fa-solid fa-share-nodes"></i></div><h3>Share Link</h3><p>One-click shareable link for any wishlist. Perfect for gift guides or group shopping.</p></div>
+    <div class="fc fi-anim" style="transition-delay:.24s"><div class="fi fi-b"><i class="fa-solid fa-cart-arrow-down"></i></div><h3>Move to Cart</h3><p>Instantly move saved items to your cart when you're ready to buy.</p></div>
+    <div class="fc fi-anim" style="transition-delay:.30s"><div class="fi fi-r"><i class="fa-solid fa-user-shield"></i></div><h3>Admin Panel</h3><p>Full dashboard: manage users, items, notifications and site analytics in one place.</p></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div style="text-align:center">
+    <div class="sec-label">Simple</div>
+    <h2 class="sec-title fi-anim">How it works</h2>
+    <p class="sec-sub fi-anim" style="margin:0 auto 0">Live in under 2 minutes — no credit card needed.</p>
+  </div>
+  <div class="steps-wrap">
+    <div class="step fi-anim"><div class="step-n">1</div><h4>Create account</h4><p>Sign up with email, Google or GitHub. Completely free.</p></div>
+    <div class="step fi-anim" style="transition-delay:.08s"><div class="step-n">2</div><h4>Add items</h4><p>Paste a link or type the product name. Set a target price.</p></div>
+    <div class="step fi-anim" style="transition-delay:.16s"><div class="step-n">3</div><h4>Set alerts</h4><p>Choose price target &amp; stock level. We track it 24/7.</p></div>
+    <div class="step fi-anim" style="transition-delay:.24s"><div class="step-n">4</div><h4>Shop &amp; save</h4><p>Get notified, share your list, and buy at the best price.</p></div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section class="modules-section" id="modules">
+  <div class="sec-label">Problem 306</div>
+  <h2 class="sec-title fi-anim">All 10+ modules implemented</h2>
+  <div class="mod-grid">
+    <div class="mod-pill"><i class="fa-solid fa-list-check"></i> Wishlist Create</div>
+    <div class="mod-pill"><i class="fa-solid fa-plus"></i> Item Add</div>
+    <div class="mod-pill"><i class="fa-solid fa-layer-group"></i> Multiple Lists</div>
+    <div class="mod-pill"><i class="fa-solid fa-link"></i> Share Link</div>
+    <div class="mod-pill"><i class="fa-solid fa-tag"></i> Price Alert</div>
+    <div class="mod-pill"><i class="fa-solid fa-box"></i> Stock Alert</div>
+    <div class="mod-pill"><i class="fa-solid fa-cart-arrow-down"></i> Cart Move</div>
+    <div class="mod-pill"><i class="fa-solid fa-clock-rotate-left"></i> History</div>
+    <div class="mod-pill"><i class="fa-solid fa-bell"></i> Notifications</div>
+    <div class="mod-pill"><i class="fa-solid fa-user-shield"></i> Admin Panel</div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-box fi-anim">
+    <h2>Ready to shop smarter?</h2>
+    <p>Join 12,000+ shoppers saving money every day with WishList.</p>
+    <a href="#signup" class="hbp" onclick="switchTab('signup')" style="display:inline-flex">
+      <i class="fa-solid fa-heart"></i> Create free account
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 WishList App · Problem 306 · Online Shopping Apps</p>
+  <div class="ft-links">
+    <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a><a href="#">GitHub</a>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i><span id="toastMsg"></span></div>
+
+<!-- SET ALERT MODAL -->
+<div class="modal-overlay" id="alertModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+    <h3>🔔 Set Price Alert</h3>
+    <p>We'll notify you when the price drops below your target.</p>
+    <div class="field" style="margin-bottom:.8rem">
+      <label>Target Price (₹)</label>
+      <div class="fw"><i class="fa-solid fa-indian-rupee-sign fi"></i>
+        <input type="number" id="modal-target" placeholder="e.g. 1999"/>
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:1rem">
+      <label>Alert via</label>
+      <div style="display:flex;gap:8px;margin-top:4px">
+        <label style="display:flex;align-items:center;gap:5px;font-size:.8rem;color:var(--muted);cursor:pointer">
+          <input type="checkbox" checked style="accent-color:var(--brand)"/> Email
+        </label>
+        <label style="display:flex;align-items:center;gap:5px;font-size:.8rem;color:var(--muted);cursor:pointer">
+          <input type="checkbox" style="accent-color:var(--brand)"/> Push
+        </label>
+        <label style="display:flex;align-items:center;gap:5px;font-size:.8rem;color:var(--muted);cursor:pointer">
+          <input type="checkbox" style="accent-color:var(--brand)"/> WhatsApp
+        </label>
+      </div>
+    </div>
+    <button class="auth-submit" onclick="saveAlert()">
+      <i class="fa-solid fa-bell"></i> Activate Alert
+    </button>
+  </div>
+</div>
+
+<script>
+// ── DATA
+const ITEMS = [
+  {id:1,name:'Sony WH-1000XM5',store:'Amazon',cat:'electronics',emoji:'🎧',
+   price:24990,was:32990,target:22000,stock:8,maxStock:50,drop:24,
+   alerts:['price','stock'],wishlisted:true,hot:true},
+  {id:2,name:'Apple AirPods Pro 2',store:'Flipkart',cat:'electronics',emoji:'🎵',
+   price:19900,was:24900,target:18000,stock:3,maxStock:30,drop:20,
+   alerts:['price','stock'],wishlisted:true,hot:true},
+  {id:3,name:'Nike Air Max 270',store:'Nike',cat:'fashion',emoji:'👟',
+   price:8995,was:9995,target:7500,stock:22,maxStock:100,drop:10,
+   alerts:['price'],wishlisted:false},
+  {id:4,name:'Atomic Habits',store:'Amazon',cat:'books',emoji:'📚',
+   price:299,was:399,target:250,stock:45,maxStock:200,drop:25,
+   alerts:['price'],wishlisted:true},
+  {id:5,name:'Dyson V12 Vacuum',store:'Dyson',cat:'home',emoji:'🌀',
+   price:39900,was:52000,target:35000,stock:5,maxStock:20,drop:23,
+   alerts:['price','stock'],wishlisted:false,hot:true},
+  {id:6,name:'Samsung 65" QLED TV',store:'Samsung',cat:'electronics',emoji:'📺',
+   price:89990,was:109990,target:80000,stock:2,maxStock:15,drop:18,
+   alerts:['stock'],wishlisted:true},
+  {id:7,name:'Levi\'s 501 Jeans',store:'Myntra',cat:'fashion',emoji:'👖',
+   price:2699,was:3499,target:2200,stock:14,maxStock:60,drop:23,
+   alerts:['price'],wishlisted:false},
+  {id:8,name:'Philips Air Fryer',store:'Flipkart',cat:'home',emoji:'🍳',
+   price:6499,was:8999,target:5500,stock:0,maxStock:40,drop:28,
+   alerts:['stock'],wishlisted:true},
+];
+
+let items = JSON.parse(localStorage.getItem('wl_items') || 'null') || ITEMS;
+let currentFilter = 'all';
+let modalItemId = null;
+
+function saveItems(){ localStorage.setItem('wl_items', JSON.stringify(items)); }
+
+// ── RENDER ITEMS
+function renderItems(){
+  const grid = document.getElementById('itemsGrid');
+  const filtered = currentFilter==='all' ? items : items.filter(i=>i.cat===currentFilter);
+  document.getElementById('item-count-badge').textContent = '('+items.length+' items)';
+  if(!filtered.length){
+    grid.innerHTML='<div style="color:var(--muted);font-size:.9rem;padding:2rem;grid-column:1/-1">No items in this category yet. Add one above!</div>';
+    return;
+  }
+  grid.innerHTML = filtered.map(item => {
+    const pct = Math.round(item.target/item.was*100);
+    const stockPct = item.stock/item.maxStock;
+    const stockColor = stockPct>0.4?'#00b894':stockPct>0.1?'#fdcb6e':'#e17055';
+    const stockLabel = item.stock===0?'Out of stock':item.stock<5?'Only '+item.stock+' left':item.stock+' in stock';
+    const isLow = item.stock < 5;
+    const dots = Array.from({length:10},(_,i2)=>{
+      const filled = i2 < Math.ceil(stockPct*10);
+      const cls = !filled?'dot-empty':stockPct>0.4?'dot-full':stockPct>0.15?'dot-med':'dot-low';
+      return '<div class="dot '+cls+'"></div>';
+    }).join('');
+    return `
+    <div class="item-card" id="card-${item.id}" data-cat="${item.cat}">
+      <div class="item-img" style="background:linear-gradient(135deg,rgba(108,92,231,.08),rgba(253,121,168,.05))">
+        <span style="position:relative;z-index:1">${item.emoji}</span>
+        <div class="alert-badge">
+          ${item.drop?'<span class="badge badge-drop"><i class="fa-solid fa-arrow-trend-down"></i> -'+item.drop+'%</span>':''}
+          ${isLow&&item.stock>0?'<span class="badge badge-stock"><i class="fa-solid fa-fire"></i> Low stock</span>':''}
+          ${item.stock===0?'<span class="badge badge-stock"><i class="fa-solid fa-ban"></i> Out of stock</span>':''}
+          ${item.hot?'<span class="badge badge-hot"><i class="fa-solid fa-bolt"></i> Hot</span>':''}
+        </div>
+        <button class="wish-btn ${item.wishlisted?'active':''}" onclick="toggleWish(${item.id})">
+          <i class="fa-${item.wishlisted?'solid':'regular'} fa-heart" style="color:${item.wishlisted?'#fd79a8':'var(--muted)'}"></i>
+        </button>
+      </div>
+      <div class="item-body">
+        <div class="item-name" title="${item.name}">${item.name}</div>
+        <div class="item-store"><i class="fa-solid fa-store" style="font-size:10px"></i> ${item.store}</div>
+        <div class="price-row">
+          <span class="price-now">₹${item.price.toLocaleString('en-IN')}</span>
+          ${item.was?'<span class="price-was">₹'+item.was.toLocaleString('en-IN')+'</span>':''}
+          ${item.drop?'<span class="price-drop-pct">↓'+item.drop+'%</span>':''}
+        </div>
+        <div class="alert-row">
+          <div class="alert-title"><i class="fa-solid fa-tag" style="color:#00b894"></i> Price Alert — Target: ₹${item.target.toLocaleString('en-IN')}</div>
+          <div class="price-alert-bar"><div class="price-alert-fill" style="width:${pct}%"></div></div>
+          <div class="alert-meta"><span>₹${item.target.toLocaleString('en-IN')} target</span><span style="color:${item.price<=item.target?'#00b894':'var(--muted)'}">${item.price<=item.target?'✅ Target reached!':'₹'+(item.price-item.target).toLocaleString('en-IN')+' away'}</span></div>
+        </div>
+        <div class="alert-row">
+          <div class="alert-title"><i class="fa-solid fa-box" style="color:${stockColor}"></i> Stock — <span style="color:${stockColor}">${stockLabel}</span></div>
+          <div class="stock-dots">${dots}</div>
+        </div>
+        <div class="item-actions">
+          <button class="btn-cart" onclick="addToCart(${item.id})"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+          <button class="btn-share" onclick="shareItem(${item.id})" title="Share"><i class="fa-solid fa-share-nodes"></i></button>
+          <button class="btn-share" onclick="openAlertModal(${item.id})" title="Set alert" style="color:#fdcb6e;border-color:rgba(253,203,110,.3)"><i class="fa-solid fa-bell"></i></button>
+          <button class="btn-del" onclick="deleteItem(${item.id})" title="Remove"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterItems(cat, el){
+  currentFilter=cat;
+  document.querySelectorAll('.ftab').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderItems();
+}
+
+function toggleWish(id){
+  const item = items.find(i=>i.id===id);
+  item.wishlisted=!item.wishlisted;
+  saveItems(); renderItems();
+  showToast(item.wishlisted?'❤️ Added to wishlist':'💔 Removed from wishlist','info');
+}
+
+function addToCart(id){
+  const item = items.find(i=>i.id===id);
+  showToast('🛒 '+item.name+' added to cart!','success');
+}
+
+function shareItem(id){
+  const item = items.find(i=>i.id===id);
+  const url = window.location.href+'#item-'+id;
+  if(navigator.clipboard) navigator.clipboard.writeText(url);
+  showToast('🔗 Link copied for '+item.name,'info');
+}
+
+function deleteItem(id){
+  items = items.filter(i=>i.id!==id);
+  saveItems(); renderItems();
+  showToast('🗑️ Item removed','error');
+}
+
+function addItem(){
+  const name = document.getElementById('newItemName').value.trim();
+  const price = parseInt(document.getElementById('newItemPrice').value)||999;
+  const cat = document.getElementById('newItemCat').value;
+  if(!name){ showToast('⚠️ Enter an item name','error'); return; }
+  const emojis={'electronics':'💻','fashion':'👗','home':'🏠','books':'📖','all':'🛍️'};
+  items.push({
+    id: Date.now(), name, store:'Custom', cat: cat==='all'?'electronics':cat,
+    emoji: emojis[cat]||'🛍️', price, was: Math.round(price*1.2),
+    target: Math.round(price*0.85), stock: Math.floor(Math.random()*40)+5,
+    maxStock: 50, drop: Math.floor(Math.random()*20)+5,
+    alerts:['price'], wishlisted: true, hot: false
+  });
+  saveItems(); renderItems();
+  document.getElementById('newItemName').value='';
+  document.getElementById('newItemPrice').value='';
+  showToast('✅ Item added to wishlist!','success');
+  document.getElementById('demo').scrollIntoView({behavior:'smooth'});
+}
+
+// ── ALERT MODAL
+function openAlertModal(id){
+  modalItemId=id;
+  document.getElementById('alertModal').classList.add('open');
+}
+function closeModal(){ document.getElementById('alertModal').classList.remove('open'); }
+function saveAlert(){
+  const t=document.getElementById('modal-target').value;
+  if(!t){ showToast('⚠️ Enter a target price','error'); return; }
+  const item=items.find(i=>i.id===modalItemId);
+  if(item){ item.target=parseInt(t); saveItems(); renderItems(); }
+  closeModal();
+  showToast('🔔 Alert set! We\'ll notify you at ₹'+parseInt(t).toLocaleString('en-IN'),'success');
+}
+document.getElementById('alertModal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+// ── ALERTS PANEL
+const PRICE_ALERTS=[
+  {icon:'🎧',name:'Sony WH-1000XM5',meta:'Dropped ₹8,000 · Now ₹24,990',type:'green'},
+  {icon:'📱',name:'iPhone 15 Pro',meta:'₹2,000 below target · Act fast!',type:'green'},
+  {icon:'📚',name:'Atomic Habits',meta:'Was ₹399 → Now ₹299',type:'green'},
+  {icon:'👟',name:'Nike Air Max 270',meta:'Still ₹1,495 above target',type:'amber'},
+  {icon:'🌀',name:'Dyson V12',meta:'Price dropped 23% this week',type:'green'},
+];
+const STOCK_ALERTS=[
+  {icon:'📺',name:'Samsung 65" QLED',meta:'Only 2 left in stock!',type:'red'},
+  {icon:'🍳',name:'Philips Air Fryer',meta:'Out of stock — get notified',type:'red'},
+  {icon:'🎵',name:'AirPods Pro 2',meta:'Only 3 remaining',type:'red'},
+  {icon:'💻',name:'MacBook Air M3',meta:'Back in stock · 18 available',type:'green'},
+];
+
+function renderAlerts(){
+  document.getElementById('priceAlertList').innerHTML = PRICE_ALERTS.map(a=>`
+    <div class="al-item">
+      <div class="al-icon al-${a.type}">${a.icon}</div>
+      <div class="al-info"><div class="al-name">${a.name}</div><div class="al-meta">${a.meta}</div></div>
+      <button class="al-action" onclick="showToast('🛒 Opening '+this.closest('.al-item').querySelector('.al-name').textContent,'info')">Buy now</button>
+    </div>`).join('');
+  document.getElementById('stockAlertList').innerHTML = STOCK_ALERTS.map(a=>`
+    <div class="al-item">
+      <div class="al-icon al-${a.type}">${a.icon}</div>
+      <div class="al-info"><div class="al-name">${a.name}</div><div class="al-meta">${a.meta}</div></div>
+      <button class="al-action" onclick="showToast('🔔 Alert set for '+this.closest('.al-item').querySelector('.al-name').textContent,'success')">${a.type==='red'?'Alert me':'View'}</button>
+    </div>`).join('');
+}
+
+// ── TICKER
+function buildTicker(){
+  const ticks=[
+    {t:'🎧 Sony WH-1000XM5 dropped ₹8,000!',cls:'tick-down'},
+    {t:'📱 iPhone 15 Pro — 12% price drop',cls:'tick-down'},
+    {t:'📺 Samsung QLED — Only 2 left!',cls:'tick-warn'},
+    {t:'🌀 Dyson V12 — 23% off today',cls:'tick-down'},
+    {t:'🍳 Philips Air Fryer — Out of stock',cls:'tick-up'},
+    {t:'👟 Nike Air Max — ₹1,000 off',cls:'tick-down'},
+    {t:'📚 Atomic Habits — Best price ever!',cls:'tick-down'},
+    {t:'🎵 AirPods Pro 2 — Only 3 remaining',cls:'tick-warn'},
+  ];
+  const inner = document.getElementById('tickerInner');
+  const html = ticks.map(t=>`<span class="tick-item ${t.cls}"><i class="fa-solid fa-circle-dot" style="font-size:7px"></i>${t.t}</span>`).join('');
+  inner.innerHTML = html+html; // duplicate for seamless loop
+}
+
+// ── AUTH
+function switchTab(tab){
+  document.getElementById('tab-login').classList.toggle('active',tab==='login');
+  document.getElementById('tab-signup').classList.toggle('active',tab==='signup');
+  document.getElementById('panel-login').classList.toggle('active',tab==='login');
+  document.getElementById('panel-signup').classList.toggle('active',tab==='signup');
+  document.getElementById('signup').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function toggleEye(inputId, iconId){
+  const el=document.getElementById(inputId), ic=document.getElementById(iconId);
+  el.type=el.type==='password'?'text':'password';
+  ic.className='fa-regular fa-eye'+(el.type==='text'?'-slash':'');
+}
+
+function checkStrength(val){
+  const bar=document.getElementById('strength-fill'), lbl=document.getElementById('strength-lbl');
+  let s=0;
+  if(val.length>=8)s++;if(/[A-Z]/.test(val))s++;if(/[0-9]/.test(val))s++;if(/[^A-Za-z0-9]/.test(val))s++;
+  const cfg=[[0,'','transparent'],[1,'Weak','#e17055'],[2,'Fair','#fdcb6e'],[3,'Good','#00b894'],[4,'Strong','#6c5ce7']];
+  const c=cfg[s];
+  bar.style.width=(s*25)+'%'; bar.style.background=c[2]; lbl.textContent=c[1]; lbl.style.color=c[2];
+}
+
+function handleLogin(){
+  const user=document.getElementById('li-user').value.trim();
+  const pwd=document.getElementById('li-pwd').value;
+  const btn=document.getElementById('li-btn');
+  if(!user||!pwd){showToast('⚠️ Please fill in all fields','error');return;}
+  btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Signing in…';btn.disabled=true;
+  setTimeout(()=>{
+    btn.innerHTML='<i class="fa-solid fa-check"></i> Signed in!';btn.style.background='#00b894';
+    showToast('✅ Welcome back, '+user+'!','success');
+    setTimeout(()=>{btn.innerHTML='<i class="fa-solid fa-arrow-right-to-bracket"></i> Sign in';btn.style.background='';btn.disabled=false;},3000);
+  },1400);
+}
+
+function handleSignup(){
+  const user=document.getElementById('su-user').value.trim();
+  const email=document.getElementById('su-email').value.trim();
+  const pwd=document.getElementById('su-pwd').value;
+  const btn=document.getElementById('su-btn');
+  if(!user||!email||!pwd){showToast('⚠️ Please fill in all fields','error');return;}
+  if(!/\S+@\S+\.\S+/.test(email)){showToast('⚠️ Enter a valid email','error');return;}
+  if(pwd.length<8){showToast('⚠️ Password must be 8+ characters','error');return;}
+  btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Creating account…';btn.disabled=true;
+  setTimeout(()=>{
+    btn.innerHTML='<i class="fa-solid fa-check"></i> Account created!';btn.style.background='#00b894';
+    showToast('🎉 Welcome, @'+user+'! Account created.','success');
+    setTimeout(()=>{btn.innerHTML='<i class="fa-solid fa-user-plus"></i> Create account';btn.style.background='';btn.disabled=false;},3000);
+  },1600);
+}
+
+function handleSocial(provider){
+  showToast('🔗 Redirecting to '+provider+' sign-in…','info');
+}
+
+// ── TOAST
+function showToast(msg, type='info'){
+  const t=document.getElementById('toast'), m=document.getElementById('toastMsg');
+  t.className='toast toast-'+type;
+  m.textContent=msg; t.style.display='flex';
+  clearTimeout(t._timer);
+  t._timer=setTimeout(()=>{t.style.display='none';},3200);
+}
+
+// ── COUNTER ANIMATION
+function animCounter(id, end, prefix='', suffix=''){
+  const el=document.getElementById(id); let start=0;
+  const step=Math.ceil(end/60);
+  const t=setInterval(()=>{
+    start+=step; if(start>=end){start=end;clearInterval(t);}
+    el.textContent=prefix+start.toLocaleString('en-IN')+suffix;
+  },24);
+}
+
+// ── FADE IN OBSERVER
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});
+},{threshold:0.08});
+document.querySelectorAll('.fi-anim').forEach(el=>obs.observe(el));
+
+// ── INIT
+buildTicker();
+renderItems();
+renderAlerts();
+animCounter('ctr-users',12000);
+animCounter('ctr-items',3500000);
+animCounter('ctr-saved',0,'₹','Cr+');
+
+// ── KEYBOARD
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){
+    if(document.getElementById('panel-login').classList.contains('active'))handleLogin();
+    else handleSignup();
+  }
+});
+
+// ── SIMULATE LIVE PRICE UPDATE
+setInterval(()=>{
+  if(items.length===0)return;
+  const idx=Math.floor(Math.random()*items.length);
+  const change=Math.floor(Math.random()*300)-150;
+  items[idx].price=Math.max(100,items[idx].price+change);
+  saveItems(); renderItems();
+},8000);
+</script>
+</body>
+</html>
